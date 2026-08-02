@@ -4,7 +4,7 @@ export type Theme = 'dark' | 'light';
 export interface Project {
   id: string;
   title: { en: string; ar: string };
-  category: 'uiux' | 'graphic' | 'video' | 'data';
+  category: 'uiux' | 'graphic' | 'video' | 'web';
   categoryLabel: { en: string; ar: string };
   type: { en: string; ar: string };
   description: { en: string; ar: string };
@@ -31,6 +31,12 @@ export interface TimelineItem {
   description: { en: string; ar: string };
   badge?: { en: string; ar: string };
   tags: string[];
+}
+
+export interface Certification {
+  title: { en: string; ar: string };
+  issuer: { en: string; ar: string };
+  date: string;
 }
 
 export interface SocialLink {

@@ -23,6 +23,7 @@ export default function Navbar() {
     { href: '#skills', label: t.nav.skills },
     { href: '#projects', label: t.nav.projects },
     { href: '#timeline', label: t.nav.timeline },
+    { href: '#certs', label: t.nav.certs },
     { href: '#contact', label: t.nav.contact },
   ];
 
@@ -48,12 +49,12 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-300 light:text-slate-700 hover:text-sky-400 light:hover:text-sky-600 transition-colors relative py-1 group"
+              className="text-xs font-semibold text-slate-300 light:text-slate-700 hover:text-sky-400 light:hover:text-sky-600 transition-colors relative py-1 group"
             >
               {link.label}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-400 transition-all duration-300 group-hover:w-full" />
