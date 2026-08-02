@@ -22,10 +22,13 @@ export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-slate-800 light:border-slate-200 py-12 bg-slate-950/60 light:bg-slate-100/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        {/* Brand */}
-        <div className="flex items-center gap-1 text-2xl font-black">
+        {/* Brand with Transparent Logo */}
+        <div className="flex items-center gap-2 text-2xl font-black">
+          <div className="w-8 h-8 flex items-center justify-center">
+            <img src="/logo.png" alt="IM Logo" className="w-full h-full object-contain drop-shadow-md" />
+          </div>
           <span className="text-white light:text-slate-900">Ibrahim</span>
-          <span className="text-sky-400">.</span>
+          <span className="text-amber-400">.</span>
         </div>
 
         {/* Copyright */}

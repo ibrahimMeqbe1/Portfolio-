@@ -1,4 +1,4 @@
-import { Project, Skill, TimelineItem, Certification } from './types';
+import { Project, Skill, TimelineItem, Certification, GithubRepo } from './types';
 
 export const dictionary = {
   en: {
@@ -7,6 +7,7 @@ export const dictionary = {
       about: 'About',
       skills: 'Skills',
       projects: 'Projects',
+      github: 'Git Repos',
       timeline: 'Experience',
       certs: 'Certifications',
       contact: 'Contact',
@@ -62,6 +63,14 @@ export const dictionary = {
       viewDetails: 'Project Details',
       modalClose: 'Close',
     },
+    githubSec: {
+      label: 'Git & Open Source',
+      title: 'GitHub Repositories & Code Projects',
+      sub: 'Explore my public code repositories, web apps, and management systems on GitHub.',
+      viewGithub: 'View Profile on GitHub →',
+      cloneCode: 'Source Code',
+      liveDemo: 'Live Demo ↗',
+    },
     timeline: {
       label: 'Career Journey',
       title: 'Professional Work Experience',
@@ -100,6 +109,7 @@ export const dictionary = {
       about: 'عنّي',
       skills: 'المهارات',
       projects: 'المشاريع',
+      github: 'مشاريع Git',
       timeline: 'الخبرات',
       certs: 'الشهادات',
       contact: 'تواصل معي',
@@ -154,6 +164,14 @@ export const dictionary = {
       viewBehance: 'عرض على Behance ←',
       viewDetails: 'تفاصيل المشروع',
       modalClose: 'إغلاق',
+    },
+    githubSec: {
+      label: 'مستودعات Git والمصدر المفتوح',
+      title: 'مشاريع البرمجة على GitHub',
+      sub: 'استعرض الأكواد المصدريّة، تطبيقات الويب، وأنظمة الإدارة المتاحة على حسابي في GitHub.',
+      viewGithub: 'زيارة البروفايل على GitHub ←',
+      cloneCode: 'الكود المصدري',
+      liveDemo: 'معاينة حية ↗',
     },
     timeline: {
       label: 'المسيرة المهنية',
@@ -328,6 +346,100 @@ export const projectsData: Project[] = [
     behanceUrl: 'https://www.behance.net/gallery/176995081/Social-Media-Designs',
     tags: ['Premiere Pro', 'After Effects', 'Cinematography', 'Social Media'],
     featured: true,
+  },
+];
+
+export const githubReposData: GithubRepo[] = [
+  {
+    id: 'kareem-camp',
+    name: 'kareem-camp',
+    title: {
+      en: 'Kareem Camp — Displaced Families Mgmt System',
+      ar: 'نظام إدارة مخيم كريم للنازحين',
+    },
+    description: {
+      en: 'A React & Firebase web application for managing displaced families in relief camps. Features records management, search, filtering, and Excel/PDF export.',
+      ar: 'تطبيق ويب بـ React و Firebase لإدارة بيانات الأسر النازحة في المخيمات الإغاثية. يتضمن البحث، الفلترة، وتصدير البيانات كملفات Excel و PDF للتقارير الإنسانية.',
+    },
+    language: 'React / JS',
+    url: 'https://github.com/ibrahimMeqbe1/kareem-camp',
+    tags: ['React', 'Firebase', 'Excel Export', 'PDF Generation', 'Humanitarian'],
+  },
+  {
+    id: 'hr-dashboard',
+    name: 'hr-dashboard',
+    title: {
+      en: 'HR Analytics & Employee Dashboard',
+      ar: 'لوحة تحكم وتحليلات الموارد البشرية (HR)',
+    },
+    description: {
+      en: 'Interactive web dashboard for HR management, employee analytics, and organizational reporting with live Vercel deployment.',
+      ar: 'لوحة تحكم وتطبيق ويب تفاعلي لإدارة الموارد البشرية وتوليد التقارير الإدارية، مع معاينة حية على Vercel.',
+    },
+    language: 'JavaScript / React',
+    url: 'https://github.com/ibrahimMeqbe1/hr-dashboard',
+    demoUrl: 'https://hr-dashboard-ochre.vercel.app',
+    tags: ['React', 'HR Dashboard', 'Vercel', 'Tailwind CSS'],
+  },
+  {
+    id: 'mne-news1',
+    name: 'mne-news1',
+    title: {
+      en: 'Ministry News & Announcements Portal',
+      ar: 'بوابة الأخبار والإعلانات — وزارة الاقتصاد',
+    },
+    description: {
+      en: 'Web portal system for administrative news publishing, media announcements, and government updates.',
+      ar: 'نظام وبوابة إلكترونية لنشر الأخبار الإدارية والإعلانات الرسمية والتحديثات لوزارة الاقتصاد.',
+    },
+    language: 'React / Web',
+    url: 'https://github.com/ibrahimMeqbe1/mne-news1',
+    tags: ['React', 'Ministry System', 'News Portal', 'RTL Arabic UI'],
+  },
+  {
+    id: 'report-maker',
+    name: 'Monthly-photo-report-maker',
+    title: {
+      en: 'Monthly Photo Report Generator',
+      ar: 'أداة إنشاء التقارير المصورة الشهرية',
+    },
+    description: {
+      en: 'A TypeScript utility tool designed to automate monthly photo report generation and documentation.',
+      ar: 'أداة وتطبيق بـ TypeScript لأتمتة وإنشاء التقارير المصورة الشهرية والتوثيق الميداني.',
+    },
+    language: 'TypeScript',
+    url: 'https://github.com/ibrahimMeqbe1/Monthly-photo-report-maker',
+    tags: ['TypeScript', 'Report Generator', 'Automation', 'Documentation'],
+  },
+  {
+    id: 'employee-system',
+    name: 'employee-management-system',
+    title: {
+      en: 'Employee Management System',
+      ar: 'نظام إدارة بيانات الموظفين',
+    },
+    description: {
+      en: 'Web-based employee management application allowing complete CRUD operations, department tracking, and record handling.',
+      ar: 'تطبيق ويب لإدارة سجلات وبيانات الموظفين ومتابعة الأقسام وإجراء العمليات الإدارية الكاملة (CRUD).',
+    },
+    language: 'JavaScript',
+    url: 'https://github.com/ibrahimMeqbe1/employee-management-system',
+    tags: ['JavaScript', 'CRUD', 'Management System'],
+  },
+  {
+    id: 'palpay-ussd',
+    name: 'PalPayUSSD',
+    title: {
+      en: 'PalPay USSD Generator Tool',
+      ar: 'أداة توليد أكواد PalPay USSD',
+    },
+    description: {
+      en: 'Utility application for building and parsing PalPay mobile banking USSD transaction codes.',
+      ar: 'تطبيق لإعداد وتوليد أكواد المعاملات المالية والسريعة (USSD) الخاصة بمحفظة PalPay.',
+    },
+    language: 'JavaScript',
+    url: 'https://github.com/ibrahimMeqbe1/PalPayUSSD',
+    tags: ['USSD', 'PalPay', 'Fintech Tool'],
   },
 ];
 

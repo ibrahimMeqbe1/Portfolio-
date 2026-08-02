@@ -14,17 +14,17 @@ export default function Hero() {
       <div className="hero-glow-2" />
 
       {/* Gold Emblem Watermark in background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-5 pointer-events-none z-0 filter blur-xs select-none">
-        <img src="/logo.jpg" alt="IM Emblem Watermark" className="w-full h-full object-contain rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 opacity-10 pointer-events-none z-0 filter blur-xs select-none">
+        <img src="/logo.png" alt="IM Emblem Watermark" className="w-full h-full object-contain" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center">
         {/* Profile & Logo Header Badge */}
         <div className="inline-flex items-center gap-3 p-1.5 px-4 rounded-full glass-panel border border-amber-500/30 mb-8 shadow-lg hover:border-amber-400/60 transition-all group">
-          <div className="flex items-center gap-1.5">
-            {/* Gold IM Logo */}
-            <div className="w-7 h-7 rounded-lg overflow-hidden border border-amber-400/50 bg-slate-950 p-0.5 shadow-sm">
-              <img src="/logo.jpg" alt="IM Logo" className="w-full h-full object-cover rounded-md" />
+          <div className="flex items-center gap-2">
+            {/* Transparent Gold IM Logo */}
+            <div className="w-7 h-7 overflow-hidden p-0.5">
+              <img src="/logo.png" alt="IM Logo" className="w-full h-full object-contain" />
             </div>
             {/* Profile Photo */}
             <div className="w-7 h-7 rounded-full overflow-hidden border border-sky-400/50 shadow-sm">

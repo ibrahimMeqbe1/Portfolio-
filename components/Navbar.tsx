@@ -22,6 +22,7 @@ export default function Navbar() {
     { href: '#about', label: t.nav.about },
     { href: '#skills', label: t.nav.skills },
     { href: '#projects', label: t.nav.projects },
+    { href: '#github', label: t.nav.github },
     { href: '#timeline', label: t.nav.timeline },
     { href: '#certs', label: t.nav.certs },
     { href: '#contact', label: t.nav.contact },
@@ -34,13 +35,13 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo with Gold IM Emblem */}
+        {/* Brand Logo with Transparent Gold IM Emblem */}
         <a
           href="#home"
           className="text-2xl font-extrabold tracking-tight flex items-center gap-2.5 group"
         >
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-amber-500/50 shadow-lg shadow-amber-500/10 group-hover:scale-105 group-hover:border-amber-400 transition-all bg-slate-950 p-0.5">
-            <img src="/logo.jpg" alt="IM Logo" className="w-full h-full object-cover rounded-lg" />
+          <div className="w-9 h-9 rounded-xl overflow-hidden group-hover:scale-105 transition-all p-0.5 flex items-center justify-center">
+            <img src="/logo.png" alt="IM Logo" className="w-full h-full object-contain drop-shadow-md" />
           </div>
           <span className="text-white light:text-slate-900 group-hover:text-amber-400 transition-colors">
             Ibrahim
@@ -49,7 +50,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-5">
           {navLinks.map((link) => (
             <a
               key={link.href}

@@ -16,6 +16,18 @@ export interface Project {
   featured?: boolean;
 }
 
+export interface GithubRepo {
+  id: string;
+  name: string;
+  title: { en: string; ar: string };
+  description: { en: string; ar: string };
+  language: string;
+  url: string;
+  demoUrl?: string;
+  stars?: number;
+  tags: string[];
+}
+
 export interface Skill {
   id: string;
   name: string;

@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
+import GithubProjects from '@/components/GithubProjects';
 import Timeline from '@/components/Timeline';
 import Certifications from '@/components/Certifications';
 import Contact from '@/components/Contact';
@@ -16,6 +17,7 @@ export default function Home() {
       <About />
       <Skills />
       <Projects />
+      <GithubProjects />
       <Timeline />
       <Certifications />
       <Contact />
