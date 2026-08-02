@@ -1,0 +1,41 @@
+export type Language = 'en' | 'ar';
+export type Theme = 'dark' | 'light';
+
+export interface Project {
+  id: string;
+  title: { en: string; ar: string };
+  category: 'uiux' | 'graphic' | 'video' | 'data';
+  categoryLabel: { en: string; ar: string };
+  type: { en: string; ar: string };
+  description: { en: string; ar: string };
+  longDescription?: { en: string; ar: string };
+  image: string;
+  behanceUrl?: string;
+  githubUrl?: string;
+  tags: string[];
+  featured?: boolean;
+}
+
+export interface Skill {
+  id: string;
+  name: string;
+  category: { en: string; ar: string };
+  level: number;
+  icon: string;
+}
+
+export interface TimelineItem {
+  year: string;
+  title: { en: string; ar: string };
+  organization: { en: string; ar: string };
+  description: { en: string; ar: string };
+  badge?: { en: string; ar: string };
+  tags: string[];
+}
+
+export interface SocialLink {
+  name: string;
+  url: string;
+  iconName: string;
+  label: string;
+}
