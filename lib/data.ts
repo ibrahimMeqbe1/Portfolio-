@@ -26,8 +26,8 @@ export const dictionary = {
         expSub: 'Ministry of Economy',
         startup: 'Osta App',
         startupSub: 'Acquired Platform',
-        projects: '7+ Roles',
-        projectsSub: 'Diverse Experience',
+        projects: 'Diverse Experience',
+        projectsSub: 'Ministerial, Dev, Admin & Humanitarian',
       },
     },
     about: {
@@ -119,8 +119,8 @@ export const dictionary = {
         expSub: 'وزارة الاقتصاد الوطني',
         startup: 'تطبيق أسطى',
         startupSub: 'مشروع مُستحوذ عليه',
-        projects: '+7 أدوار',
-        projectsSub: 'خبرة متنوعة غنية',
+        projects: 'خبرة ومشاريع متنوعة',
+        projectsSub: 'وزارية، تنموية، إدارية وإنسانية',
       },
     },
     about: {
