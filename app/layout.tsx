@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Cairo } from 'next/font/google';
+import { Inter, Cairo, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeContext';
 
@@ -13,20 +13,31 @@ const cairo = Cairo({
   variable: '--font-cairo',
 });
 
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-cormorant',
+});
+
 export const metadata: Metadata = {
-  title: 'Ibrahim Meqbel | Portfolio - UI/UX Designer & Content Producer',
+  title: 'Ibrahim Meqbel | Frontend Engineer & UI/UX Designer',
   description:
-    'Portfolio of Ibrahim Meqbel — UI/UX Designer, Digital Content Producer, and Applied IT Specialist from Gaza, Palestine. Co-founder of Osta App.',
+    'Nocturnal digital portfolio of Ibrahim Meqbel — Frontend Engineer, UI/UX Designer & Content Creator from Gaza, Palestine. Co-founder of Osta App (Acquired).',
   keywords: [
     'Ibrahim Meqbel',
+    'Frontend Developer',
+    'React',
+    'TypeScript',
     'UI/UX Design',
     'Figma',
     'Osta App',
-    'Portfolio',
     'Next.js',
     'Gaza',
     'Palestine',
   ],
+  icons: {
+    icon: '/logo.png',
+  },
 };
 
 export default function RootLayout({
@@ -35,8 +46,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={`${inter.variable} ${cairo.variable}`}>
-      <body className="antialiased selection:bg-sky-500 selection:text-white">
+    <html
+      lang="ar"
+      dir="rtl"
+      className={`${inter.variable} ${cairo.variable} ${cormorant.variable} dark`}
+    >
+      <body className="antialiased selection:bg-amber-500 selection:text-slate-950 bg-[#0b0e12] text-white">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

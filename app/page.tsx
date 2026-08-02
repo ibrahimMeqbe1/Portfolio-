@@ -1,6 +1,10 @@
+'use client';
+
+import React, { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
+import CodeConsole from '@/components/CodeConsole';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import GithubProjects from '@/components/GithubProjects';
@@ -10,11 +14,31 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
 export default function Home() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    const nodes = document.querySelectorAll<HTMLElement>('.reveal');
+    nodes.forEach((node) => observer.observe(node));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="min-h-screen relative overflow-hidden bg-slate-950 text-slate-100 light:bg-slate-50 light:text-slate-900">
+    <main className="min-h-screen relative overflow-x-hidden bg-[#0b0e12] text-white">
       <Navbar />
       <Hero />
       <About />
+      <CodeConsole />
       <Skills />
       <Projects />
       <GithubProjects />
