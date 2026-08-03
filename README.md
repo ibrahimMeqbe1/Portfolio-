@@ -61,8 +61,8 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to view th
 - **WhatsApp**: [+970 59 716 3242](https://wa.me/970597163242)
 - **Behance**: [behance.net/ibrahimmeqbel](https://www.behance.net/ibrahimmeqbel)
 - **GitHub**: [github.com/ibrahimMeqbe1](https://github.com/ibrahimMeqbe1)
-- **TikTok**: [@osamameqbel](https://www.tiktok.com/@osamameqbel)
-- **YouTube**: [Khurbashat Filistiniya](https://www.youtube.com/channel/UC8NABVTBxMxjNZDirER7XsQ)
+- **TikTok**: [@ibrahemmeqbe](https://www.tiktok.com/@ibrahemmeqbe)
+- **YouTube**: [@ibrahimmeqbel](https://www.youtube.com/@ibrahimmeqbel)
 - **Email**: [ibrahimmeqbel2@gmail.com](mailto:ibrahimmeqbel2@gmail.com)
 
 ---

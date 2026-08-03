@@ -13,10 +13,10 @@ export default function Footer() {
 
   const socialButtons = [
     { name: 'WhatsApp', url: 'https://wa.me/970597163242', icon: '💬' },
-    { name: 'TikTok', url: 'https://www.tiktok.com/@osamameqbel', icon: '🎵' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@ibrahemmeqbe', icon: '🎵' },
     { name: 'Behance', url: 'https://www.behance.net/ibrahimmeqbel', icon: '🎨' },
     { name: 'GitHub', url: 'https://github.com/ibrahimMeqbe1', icon: '💻' },
-    { name: 'YouTube', url: 'https://www.youtube.com/channel/UC8NABVTBxMxjNZDirER7XsQ', icon: '📺' },
+    { name: 'YouTube', url: 'https://www.youtube.com/@ibrahimmeqbel', icon: '📺' },
     { name: 'Facebook', url: 'http://facebook.com/IbrahimAMeqbel', icon: '📘' },
     { name: 'Email', url: 'mailto:ibrahimmeqbel2@gmail.com', icon: '📧' },
   ];
