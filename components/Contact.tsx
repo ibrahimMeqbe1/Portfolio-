@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react';
 import { usePortfolioTheme } from './ThemeContext';
-import { Mail, Phone, ExternalLink, Copy, Check, Send, Sparkles } from 'lucide-react';
+import { Mail, Phone, ExternalLink, Copy, Check, Send, Sparkles, MessageSquare } from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 export default function Contact() {
-  const { t } = usePortfolioTheme();
+  const { t, language } = usePortfolioTheme();
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
   const copyToClipboard = (text: string, field: string) => {
@@ -16,17 +16,26 @@ export default function Contact() {
     setTimeout(() => setCopiedField(null), 2000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormSubmitted(true);
-    setTimeout(() => {
-      setFormSubmitted(false);
-      setFormData({ name: '', email: '', message: '' });
-    }, 4000);
+    if (!formData.name || !formData.message) return;
+
+    const text = encodeURIComponent(
+      `مرحباً إبراهيم، أنا ${formData.name} (${formData.email || 'بدون إيميل'}):\n${formData.message}`
+    );
+    window.open(`https://wa.me/970597163242?text=${text}`, '_blank');
   };
 
   const contactLinks = [
+    {
+      id: 'whatsapp',
+      icon: MessageSquare,
+      label: language === 'ar' ? 'واتساب مباشر' : 'WhatsApp Direct',
+      value: '+970 59 716 3242',
+      action: 'link',
+      href: 'https://wa.me/970597163242',
+      highlight: true,
+    },
     {
       id: 'email',
       icon: Mail,
@@ -59,151 +68,168 @@ export default function Contact() {
       action: 'link',
       href: 'https://github.com/ibrahimMeqbe1',
     },
-    {
-      id: 'fiverr',
-      icon: ExternalLink,
-      label: t.contact.fiverrLabel,
-      value: 'fiverr.com/ibrahimmeqbel',
-      action: 'link',
-      href: 'http://www.fiverr.com/ibrahimmeqbel',
-    },
   ];
 
   return (
-    <section id="contact" className="py-24 relative z-10">
+    <section id="contact" className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full inline-block mb-3 border border-sky-500/20">
+        <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full inline-block border border-emerald-500/20">
             {t.contact.label}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900 leading-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white">
             {t.contact.title}
           </h2>
-          <p className="text-slate-400 light:text-slate-600 text-base">
+          <p className="text-sm sm:text-base text-slate-300 light:text-slate-700 leading-relaxed">
             {t.contact.sub}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Contact Details Column (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
-            {contactLinks.map((item) => {
-              const Icon = item.icon;
-              const isCopied = copiedField === item.id;
+          {/* Direct WhatsApp Highlight & Links (5 Cols) */}
+          <div className="lg:col-span-5 space-y-4 reveal">
+            {/* Primary WhatsApp Card */}
+            <a
+              href="https://wa.me/970597163242"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-6 rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950 border border-emerald-500/40 hover:border-emerald-400 shadow-xl shadow-emerald-500/10 hover:-translate-y-1 transition-all group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="p-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold group-hover:scale-110 transition-transform">
+                  <Icon icon="mdi:whatsapp" className="text-2xl" />
+                </div>
+                <div>
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                    {language === 'ar' ? 'تواصل فوري عبر الواتساب' : 'INSTANT WHATSAPP CHAT'}
+                  </span>
+                  <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                    +970 59 716 3242
+                  </h3>
+                  <p className="text-xs text-slate-300 light:text-slate-600 mt-1">
+                    {language === 'ar' ? 'انقر لبدء محادثة مباشرة الآن 💬' : 'Click to send a direct message now 💬'}
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            {/* Other Contact Channels */}
+            {contactLinks.filter(c => c.id !== 'whatsapp').map((item) => {
+              const IconComp = item.icon;
               return (
                 <div
                   key={item.id}
-                  className="glass-panel p-5 rounded-2xl border border-slate-800 light:border-slate-200 flex items-center justify-between group"
+                  className="glass-panel p-5 rounded-2xl border border-white/10 flex items-center justify-between group"
                 >
-                  <a
-                    href={item.href}
-                    target={item.action === 'link' ? '_blank' : '_self'}
-                    rel="noreferrer"
-                    className="flex items-center gap-4 flex-1 min-w-0"
-                  >
-                    <div className="p-3 rounded-xl bg-sky-500/10 text-sky-400 group-hover:scale-110 transition-transform">
-                      <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-3">
+                    <div className="p-3 rounded-xl bg-slate-900 text-amber-400 border border-white/5">
+                      <IconComp className="w-5 h-5" />
                     </div>
-                    <div className="truncate">
-                      <p className="text-xs font-semibold text-slate-400 light:text-slate-600">
-                        {item.label}
-                      </p>
-                      <p className="text-sm font-bold text-white light:text-slate-900 truncate">
+                    <div>
+                      <div className="text-xs font-bold text-slate-400">{item.label}</div>
+                      <div className="text-sm font-semibold text-white light:text-slate-900">
                         {item.value}
-                      </p>
+                      </div>
                     </div>
-                  </a>
+                  </div>
 
-                  {item.action === 'copy' && (
+                  {item.action === 'copy' ? (
                     <button
                       onClick={() => copyToClipboard(item.value, item.id)}
-                      className="p-2 rounded-lg bg-slate-900 light:bg-slate-200 text-slate-400 hover:text-sky-400 transition-colors ml-2"
-                      title="Copy to clipboard"
+                      className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition-colors border border-white/5 text-xs flex items-center gap-1.5"
+                      aria-label="Copy"
                     >
-                      {isCopied ? (
-                        <Check className="w-4 h-4 text-emerald-400" />
+                      {copiedField === item.id ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-400" />
+                          <span className="text-emerald-400 font-bold">{t.contact.copied}</span>
+                        </>
                       ) : (
-                        <Copy className="w-4 h-4" />
+                        <>
+                          <Copy className="w-4 h-4" />
+                          <span>{language === 'ar' ? 'نسخ' : 'Copy'}</span>
+                        </>
                       )}
                     </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition-colors border border-white/5"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
                   )}
                 </div>
               );
             })}
           </div>
 
-          {/* Contact Form Column (7 cols) */}
-          <div className="lg:col-span-7">
-            <div className="glass-panel p-8 rounded-3xl border border-slate-800 light:border-slate-200 relative overflow-hidden">
-              <h3 className="text-xl font-bold text-white light:text-slate-900 mb-6 flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-sky-400" />
-                <span>{t.contact.formTitle}</span>
+          {/* Direct Form sending message via WhatsApp (7 Cols) */}
+          <div className="lg:col-span-7 glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 reveal">
+            <div className="flex items-center gap-2 mb-6">
+              <Sparkles className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-xl font-serif font-bold text-white">
+                {language === 'ar' ? 'إرسال رسالة مباشرة للواتساب' : 'Send Message to WhatsApp'}
               </h3>
-
-              {formSubmitted ? (
-                <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-2 animate-fadeIn">
-                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl font-bold">
-                    ✓
-                  </div>
-                  <h4 className="text-base font-bold text-emerald-400">
-                    {t.contact.successMsg}
-                  </h4>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 light:text-slate-700 mb-2">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={t.contact.namePlaceholder}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/80 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-sky-400 text-sm transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 light:text-slate-700 mb-2">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder={t.contact.emailPlaceholder}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/80 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-sky-400 text-sm transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 light:text-slate-700 mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      rows={4}
-                      required
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder={t.contact.messagePlaceholder}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/80 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-sky-400 text-sm transition-colors resize-none"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-bold text-white bg-gradient-btn shadow-lg hover:shadow-sky-500/25 transition-all"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>{t.contact.submitBtn}</span>
-                  </button>
-                </form>
-              )}
             </div>
+
+            <form onSubmit={handleWhatsAppSubmit} className="space-y-6">
+              <div>
+                <label className="block text-xs font-bold text-slate-400 mb-2">
+                  {language === 'ar' ? 'الاسم الكامل' : 'Full Name'} *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder={language === 'ar' ? 'مثال: أحمد علي' : 'e.g. Alex Johnson'}
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-400 mb-2">
+                  {language === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
+                </label>
+                <input
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  placeholder="name@example.com"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-400 mb-2">
+                  {language === 'ar' ? 'نص الرسالة' : 'Your Message'} *
+                </label>
+                <textarea
+                  required
+                  rows={4}
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder={
+                    language === 'ar'
+                      ? 'اكتب تفاصيل مشروعك أو استفسارك هنا...'
+                      : 'Describe your project or inquiry...'
+                  }
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 group"
+              >
+                <Icon icon="mdi:whatsapp" className="text-xl" />
+                <span>{language === 'ar' ? 'إرسال مباشر عبر واتساب 💬' : 'Send via WhatsApp 💬'}</span>
+              </button>
+            </form>
           </div>
         </div>
       </div>

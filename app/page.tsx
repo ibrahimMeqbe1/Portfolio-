@@ -13,6 +13,7 @@ import Certifications from '@/components/Certifications';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingBackground from '@/components/FloatingBackground';
+import WhatsAppWidget from '@/components/WhatsAppWidget';
 
 export default function Home() {
   useEffect(() => {
@@ -48,6 +49,7 @@ export default function Home() {
       <Certifications />
       <Contact />
       <Footer />
+      <WhatsAppWidget />
     </main>
   );
 }
