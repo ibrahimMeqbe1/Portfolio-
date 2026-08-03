@@ -1,3 +1,4 @@
+'use me';
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
@@ -16,8 +17,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('ar');
-  const [theme, setTheme] = useState<Theme>('light');
+  const [language, setLanguage] = useState<Language>('ar'); // Default to Arabic as requested
+  const [theme, setTheme] = useState<Theme>('dark'); // Default to obsidian dark
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -39,13 +40,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!mounted) return;
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-      root.classList.remove('light');
+    if (theme === 'light') {
+      document.documentElement.classList.add('light');
     } else {
-      root.classList.add('light');
-      root.classList.remove('dark');
+      document.documentElement.classList.remove('light');
     }
     localStorage.setItem('portfolio_theme', theme);
   }, [theme, mounted]);
@@ -80,7 +78,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function usePortfolioTheme() {
   const context = useContext(ThemeContext);
   if (!context) {
-    throw new Error('usePortfolioTheme must be used within a ThemeProvider');
+    throw new Error('usePortfolioTheme must be used within ThemeProvider');
   }
   return context;
 }

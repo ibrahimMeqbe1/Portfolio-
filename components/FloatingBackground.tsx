@@ -20,7 +20,7 @@ export default function FloatingBackground() {
       {floatingItems.map((item, idx) => (
         <div
           key={idx}
-          className="absolute font-mono text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-200/50 dark:bg-white/[0.03] border border-slate-300/60 dark:border-white/10 text-slate-500 dark:text-amber-300/40 backdrop-blur-xs shadow-xs animate-float"
+          className="absolute font-mono text-[11px] sm:text-xs font-semibold px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-amber-300/40 backdrop-blur-xs shadow-sm animate-float"
           style={{
             top: item.top,
             left: item.left,
@@ -37,15 +37,15 @@ export default function FloatingBackground() {
         @keyframes floatAnim {
           0% {
             transform: translateY(0px) rotate(0deg);
-            opacity: 0.3;
+            opacity: 0.25;
           }
           50% {
             transform: translateY(-25px) rotate(2deg);
-            opacity: 0.6;
+            opacity: 0.5;
           }
           100% {
             transform: translateY(0px) rotate(0deg);
-            opacity: 0.3;
+            opacity: 0.25;
           }
         }
         .animate-float {

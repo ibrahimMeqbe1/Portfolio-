@@ -38,7 +38,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen relative overflow-x-hidden bg-slate-50 text-slate-900 dark:bg-[#0b0e12] dark:text-white transition-colors duration-300">
+    <main className="min-h-screen relative overflow-x-hidden bg-[#0b0e12] text-white">
       <FloatingBackground />
       <Navbar />
       <Hero />

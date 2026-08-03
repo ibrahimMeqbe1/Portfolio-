@@ -20,11 +20,10 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'إبراهيم مقبل | Ibrahim Meqbel — Frontend Engineer & UI/UX Designer',
+  title: 'Ibrahim Meqbel | Frontend Engineer & UI/UX Designer',
   description:
-    'الموقع الشخصي للمهندس إبراهيم مقبل — مهندس فرونت إند، مصمم واجهات UI/UX، ومنتج محتوى مرئي. الشريك المؤسس لتطبيق أسطى (تم الاستحواذ عليه).',
+    'Nocturnal digital portfolio of Ibrahim Meqbel — Frontend Engineer, UI/UX Designer & Content Creator from Gaza, Palestine. Co-founder of Osta App (Acquired).',
   keywords: [
-    'إبراهيم مقبل',
     'Ibrahim Meqbel',
     'Frontend Developer',
     'React',
@@ -33,6 +32,7 @@ export const metadata: Metadata = {
     'Figma',
     'Osta App',
     'Next.js',
+    'Gaza',
     'Palestine',
   ],
   icons: {
@@ -49,9 +49,9 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={`${inter.variable} ${cairo.variable} ${cormorant.variable} light`}
+      className={`${inter.variable} ${cairo.variable} ${cormorant.variable} dark`}
     >
-      <body className="antialiased selection:bg-amber-500 selection:text-white bg-[#f8fafc] text-slate-900">
+      <body className="antialiased selection:bg-amber-500 selection:text-slate-950 bg-[#0b0e12] text-white">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
