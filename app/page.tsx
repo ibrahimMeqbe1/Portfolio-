@@ -12,6 +12,7 @@ import Timeline from '@/components/Timeline';
 import Certifications from '@/components/Certifications';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import FloatingBackground from '@/components/FloatingBackground';
 
 export default function Home() {
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen relative overflow-x-hidden bg-[#0b0e12] text-white">
+      <FloatingBackground />
       <Navbar />
       <Hero />
       <About />

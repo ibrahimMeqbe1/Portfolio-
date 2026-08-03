@@ -332,19 +332,20 @@ export const projectsData: Project[] = [
   {
     id: 'palestinian-scribbles',
     title: {
-      en: 'Palestinian Scribbles (Khurbashat Filistiniya) Show',
-      ar: 'برنامج "شخاطيط فلسطينية" (إنتاج وإخراج مرئي)',
+      en: 'Khurbashat Filistiniya Show (Palestinian Scribbles)',
+      ar: 'برنامج "خربشات فلسطينية" (إنتاج وإخراج مرئي)',
     },
     category: 'video',
     categoryLabel: { en: 'Video Production · Social Show', ar: 'إنتاج مرئي · برنامج إعلامي' },
     type: { en: 'End-to-End Video Production', ar: 'إخراج ومونتاج كامل' },
     description: {
-      en: 'Directed, filmed, and edited the popular social media program "Palestinian Scribbles", managing full production pipeline with Premiere Pro & After Effects.',
-      ar: 'إخراج وتصوير ومونتاج برنامج التواصل الاجتماعي الشهير "شخاطيط فلسطينية" وإدارة كامل خط الإنتاج المرئي ببرامج Premiere Pro و After Effects.',
+      en: 'Directed, filmed, and edited the popular social media program "Khurbashat Filistiniya", managing full production pipeline with Premiere Pro & After Effects.',
+      ar: 'إخراج وتصوير ومونتاج برنامج التواصل الاجتماعي الشهير "خربشات فلسطينية" وإدارة كامل خط الإنتاج المرئي ببرامج Premiere Pro و After Effects.',
     },
     image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808/7df73b176995081.Y3JvcCwxMzgwLDEwODAsMTM4NCww.png',
+    youtubeUrl: 'https://www.youtube.com/channel/UC8NABVTBxMxjNZDirER7XsQ',
     behanceUrl: 'https://www.behance.net/gallery/176995081/Social-Media-Designs',
-    tags: ['Premiere Pro', 'After Effects', 'Cinematography', 'Social Media'],
+    tags: ['YouTube', 'Premiere Pro', 'After Effects', 'Cinematography'],
     featured: true,
   },
 ];
@@ -515,12 +516,12 @@ export const timelineData: TimelineItem[] = [
       ar: 'منتج محتوى رقمي ومحرر فيديو',
     },
     organization: {
-      en: 'Osama Moqbel — "Palestinian Scribbles"',
-      ar: 'برنامج "شخاطيط فلسطينية"',
+      en: 'Khurbashat Filistiniya Show',
+      ar: 'برنامج "خربشات فلسطينية"',
     },
     description: {
       en: 'Directed, filmed, and edited popular social media program. Handled script planning, shooting, and advanced post-production using Premiere Pro & After Effects.',
-      ar: 'إخراج وتصوير ومونتاج برنامج "شخاطيط فلسطينية"، وإدارة الخط الإنتاجي بالكامل من كتابة السكربت وحتى التصدير ببرامج المونتاج.',
+      ar: 'إخراج وتصوير ومونتاج برنامج "خربشات فلسطينية"، وإدارة الخط الإنتاجي بالكامل من كتابة السكربت وحتى التصدير ببرامج المونتاج.',
     },
     tags: ['Premiere Pro', 'After Effects', 'Cinematography'],
   },

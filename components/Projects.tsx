@@ -5,11 +5,11 @@ import { usePortfolioTheme } from './ThemeContext';
 import { projectsData } from '@/lib/data';
 import { Project } from '@/lib/types';
 import ProjectModal from './ProjectModal';
-import { Eye, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Eye, ArrowUpRight } from 'lucide-react';
 
 export default function Projects() {
   const { t, language, isRtl } = usePortfolioTheme();
-  const [activeFilter, setActiveFilter] = useState<'all' | 'web' | 'uiux' | 'graphic'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'web' | 'uiux' | 'graphic' | 'video'>('all');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filters = [
@@ -63,7 +63,7 @@ export default function Projects() {
 
         {/* City-Lights Grid Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
+          {filteredProjects.map((project) => (
             <article
               key={project.id}
               className="glass-panel rounded-3xl overflow-hidden border border-white/10 flex flex-col group transition-all duration-500 hover:-translate-y-2.5 hover:border-amber-400/50 hover:shadow-2xl hover:shadow-amber-500/10 relative"
@@ -113,9 +113,9 @@ export default function Projects() {
                   </p>
                 </div>
 
-                {/* Project Tags & Action Link */}
+                {/* Project Tags & Action Links */}
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <div className="flex flex-wrap gap-1.5 max-w-[70%]">
+                  <div className="flex flex-wrap gap-1.5 max-w-[65%]">
                     {project.tags.slice(0, 3).map((tag, idx) => (
                       <span
                         key={idx}
@@ -126,29 +126,43 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  {project.behanceUrl && (
-                    <a
-                      href={project.behanceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
-                    >
-                      <span>Behance</span>
-                      <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-3">
+                    {project.youtubeUrl && (
+                      <a
+                        href={project.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors"
+                      >
+                        <span>YouTube</span>
+                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                      </a>
+                    )}
 
-                  {project.githubUrl && !project.behanceUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
-                    </a>
-                  )}
+                    {project.behanceUrl && (
+                      <a
+                        href={project.behanceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
+                      >
+                        <span>Behance</span>
+                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                      </a>
+                    )}
+
+                    {project.githubUrl && !project.behanceUrl && !project.youtubeUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </article>

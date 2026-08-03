@@ -11,6 +11,7 @@ export interface Project {
   longDescription?: { en: string; ar: string };
   image: string;
   behanceUrl?: string;
+  youtubeUrl?: string;
   githubUrl?: string;
   tags: string[];
   featured?: boolean;
