@@ -53,6 +53,16 @@ export interface Certification {
   date: string;
 }
 
+export interface Testimonial {
+  id: string;
+  name: { en: string; ar: string };
+  role: { en: string; ar: string };
+  company: { en: string; ar: string };
+  avatar: string;
+  content: { en: string; ar: string };
+  rating: number;
+}
+
 export interface SocialLink {
   name: string;
   url: string;

@@ -1,4 +1,4 @@
-import { Project, Skill, TimelineItem, Certification, GithubRepo } from './types';
+import { Project, Skill, TimelineItem, Certification, GithubRepo, Testimonial } from './types';
 
 export const dictionary = {
   en: {
@@ -622,11 +622,55 @@ export const certsData: Certification[] = [
     date: 'May 2025',
   },
   {
+    title: { en: 'SDF & UNFPA — Youth Leadership Program', ar: 'برنامج قيادة الشباب — SDF و UNFPA' },
+    issuer: { en: 'UNFPA / Social Developmental Forum', ar: 'منتدى شارك / صندوق الأمم المتحدة للسكان' },
+    date: '2022',
+  },
+  {
     title: {
       en: 'Tamayyaz Program for Youth Training & Employment',
       ar: 'برنامج تميز الوطني لتدريب وتمكين الشباب',
     },
     issuer: { en: 'Sharek Youth Forum & Future Dev Commission', ar: 'منتدى شارك الشبابي وهيئة المستقبل' },
     date: '2020 – 2021',
+  },
+];
+
+export const testimonialsData: Testimonial[] = [
+  {
+    id: 't1',
+    name: { en: 'Eng. Tareq Al-Haddad', ar: 'م. طارق الحداد' },
+    role: { en: 'Co-Founder & Tech Lead', ar: 'شريك مؤسس ومدير تقني' },
+    company: { en: 'Osta App (Acquired)', ar: 'تطبيق أسطى (تم الاستحواذ عليه)' },
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    content: {
+      en: 'Ibrahim led the UI/UX design of Osta App with unparalleled precision. His ability to balance user simplicity with scalable design tokens played a direct role in our successful acquisition.',
+      ar: 'قاد إبراهيم تصميم تجربة المستخدم والواجهات لتطبيق أسطى باحترافية عالية ودقة متناهية. كان لاهتمامه بالتفاصيل وتجربة المستخدم دور جوهري في إنجاح الاستحواذ على المشروع.',
+    },
+    rating: 5,
+  },
+  {
+    id: 't2',
+    name: { en: 'Dr. Mahmoud Saleh', ar: 'د. محمود صالح' },
+    role: { en: 'Government Systems Consultant', ar: 'مستشار تطوير الأنظمة الحكومية' },
+    company: { en: 'Government Systems Project', ar: 'مشروع تصميم وتطوير الأنظمة الحكومية' },
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    content: {
+      en: 'Extremely efficient in building React & TypeScript dashboards. Ibrahim transformed complex performance evaluation metrics into smooth, accessible, RTL Arabic web systems.',
+      ar: 'كفاءة استثنائية في بناء لوحات التحكم وأنظمة الويب المتقدمة بـ React و TypeScript. نجح إبراهيم في تحويل معايير تقييم الأداء المعقدة إلى أنظمة حكومية سلسة وآمنة.',
+    },
+    rating: 5,
+  },
+  {
+    id: 't3',
+    name: { en: 'Osama Moqbel', ar: 'أسامة مقبل' },
+    role: { en: 'Media Producer & Host', ar: 'منتج ومقدم برامج' },
+    company: { en: 'Khurbashat Filistiniya & TikTok', ar: 'برنامج خربشات فلسطينية وحساب تيك توك' },
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    content: {
+      en: 'Ibrahim handled full directing, filming, and editing for Khurbashat Filistiniya with creative cinema grade quality that generated millions of views across YouTube and TikTok.',
+      ar: 'إبراهيم أدار الإخراج والتصوير والمونتاج بالكامل لبرنامج خربشات فلسطينية بأسلوب إبداعي وبصمة سينمائية حققت ملايين المشاهدات على يوتيوب وتيك توك.',
+    },
+    rating: 5,
   },
 ];

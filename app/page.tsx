@@ -10,10 +10,12 @@ import Projects from '@/components/Projects';
 import GithubProjects from '@/components/GithubProjects';
 import Timeline from '@/components/Timeline';
 import Certifications from '@/components/Certifications';
+import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import FloatingBackground from '@/components/FloatingBackground';
 import WhatsAppWidget from '@/components/WhatsAppWidget';
+import CommandPalette from '@/components/CommandPalette';
 
 export default function Home() {
   useEffect(() => {
@@ -47,9 +49,11 @@ export default function Home() {
       <GithubProjects />
       <Timeline />
       <Certifications />
+      <Testimonials />
       <Contact />
       <Footer />
       <WhatsAppWidget />
+      <CommandPalette />
     </main>
   );
 }

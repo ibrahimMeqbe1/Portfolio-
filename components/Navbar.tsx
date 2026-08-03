@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { usePortfolioTheme } from './ThemeContext';
-import { Sun, Moon, Globe, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Sun, Moon, Globe, Menu, X, Search, MessageSquare } from 'lucide-react';
 
 export default function Navbar() {
-  const { language, theme, toggleLanguage, toggleTheme, t, isRtl } = usePortfolioTheme();
+  const { language, theme, toggleLanguage, toggleTheme, t } = usePortfolioTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -16,6 +16,10 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const triggerCommandPalette = () => {
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+  };
 
   const navLinks = [
     { href: '#home', label: t.nav.home },
@@ -55,79 +59,80 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-semibold text-slate-300 light:text-slate-700 hover:text-sky-400 light:hover:text-sky-600 transition-colors relative py-1 group"
+              className="text-xs font-semibold text-slate-300 light:text-slate-700 hover:text-amber-400 light:hover:text-amber-600 transition-colors relative py-1 group"
             >
               {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-400 transition-all duration-300 group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-400 transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
 
         {/* Action Controls */}
         <div className="flex items-center gap-3">
+          {/* Search Ctrl+K Button */}
+          <button
+            onClick={triggerCommandPalette}
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-all"
+            title="Search / Cmd + K"
+          >
+            <Search className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-[10px] text-slate-400">Ctrl K</span>
+          </button>
+
+          {/* Direct WhatsApp Quick Contact */}
+          <a
+            href="https://wa.me/970597163242"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all"
+          >
+            <MessageSquare className="w-3.5 h-3.5" />
+            <span>واتساب</span>
+          </a>
+
           {/* Language Switcher */}
           <button
             onClick={toggleLanguage}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 light:bg-slate-200/80 hover:bg-slate-700 light:hover:bg-slate-300 border border-slate-700 light:border-slate-300 text-slate-200 light:text-slate-800 transition-all"
             title="Switch Language"
           >
-            <Globe className="w-3.5 h-3.5 text-sky-400" />
+            <Globe className="w-3.5 h-3.5 text-amber-400" />
             <span>{language === 'en' ? 'العربية' : 'English'}</span>
           </button>
 
           {/* Dark / Light Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full bg-slate-800/80 light:bg-slate-200/80 hover:bg-slate-700 light:hover:bg-slate-300 border border-slate-700 light:border-slate-300 text-slate-200 light:text-slate-800 transition-all"
-            aria-label="Toggle Theme"
+            className="p-2 rounded-full bg-slate-800/80 light:bg-slate-200/80 hover:bg-slate-700 light:hover:bg-slate-300 border border-slate-700 light:border-slate-300 text-amber-400 transition-all"
+            title="Toggle Theme"
           >
-            {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-slate-700" />
-            )}
+            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-slate-800" />}
           </button>
 
-          {/* Hire Me CTA Button */}
-          <a
-            href="#contact"
-            className="hidden lg:flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-btn shadow-md hover:shadow-sky-500/20 transition-all"
-          >
-            <span>{t.nav.hireMe}</span>
-            <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
-          </a>
-
-          {/* Mobile Menu Hamburger Toggle */}
+          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-slate-300 light:text-slate-800 hover:bg-slate-800 light:hover:bg-slate-200"
-            aria-label="Open Menu"
+            className="md:hidden p-2 rounded-xl bg-slate-800 text-slate-200 hover:text-white"
+            aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-panel border-t border-slate-800 px-6 py-5 mt-3 space-y-4">
+        <div className="md:hidden glass-nav border-b border-white/10 px-4 pt-3 pb-6 space-y-3">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-semibold text-slate-200 light:text-slate-800 hover:text-sky-400 py-1.5"
+              className="block text-sm font-semibold text-slate-200 hover:text-amber-400 py-2 border-b border-white/5"
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-center w-full py-2.5 rounded-xl font-bold text-white bg-gradient-btn mt-4"
-          >
-            {t.nav.hireMe}
-          </a>
         </div>
       )}
     </header>
