@@ -17,8 +17,8 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('ar'); // Default to Arabic as requested
-  const [theme, setTheme] = useState<Theme>('dark'); // Default to obsidian dark
+  const [language, setLanguage] = useState<Language>('ar'); // Default to Arabic
+  const [theme, setTheme] = useState<Theme>('light'); // Default to clean light mode
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

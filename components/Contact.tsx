@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePortfolioTheme } from './ThemeContext';
-import { Mail, Phone, ExternalLink, Copy, Check, Send, Sparkles, MessageSquare } from 'lucide-react';
+import { Mail, Phone, ExternalLink, Copy, Check, Sparkles, MessageSquare } from 'lucide-react';
 import { Icon } from '@iconify/react';
 
 export default function Contact() {
@@ -71,17 +71,17 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+    <section id="contact" className="py-24 relative z-10 bg-slate-100/50 dark:bg-gradient-to-b dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full inline-block border border-emerald-500/20">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full inline-block border border-emerald-500/20">
             {t.contact.label}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white">
+          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-slate-900 dark:text-white">
             {t.contact.title}
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 light:text-slate-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {t.contact.sub}
           </p>
         </div>
@@ -94,20 +94,20 @@ export default function Contact() {
               href="https://wa.me/970597163242"
               target="_blank"
               rel="noopener noreferrer"
-              className="block p-6 rounded-3xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-950 border border-emerald-500/40 hover:border-emerald-400 shadow-xl shadow-emerald-500/10 hover:-translate-y-1 transition-all group"
+              className="block p-6 rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-700 text-white shadow-xl shadow-emerald-500/20 hover:-translate-y-1 transition-all group border border-emerald-400/30"
             >
               <div className="flex items-center gap-4">
-                <div className="p-3.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold group-hover:scale-110 transition-transform">
+                <div className="p-3.5 rounded-2xl bg-white text-emerald-700 font-bold group-hover:scale-110 transition-transform shadow-md">
                   <Icon icon="mdi:whatsapp" className="text-2xl" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-100">
                     {language === 'ar' ? 'تواصل فوري عبر الواتساب' : 'INSTANT WHATSAPP CHAT'}
                   </span>
-                  <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
+                  <h3 className="text-lg font-bold text-white group-hover:text-emerald-100 transition-colors">
                     +970 59 716 3242
                   </h3>
-                  <p className="text-xs text-slate-300 light:text-slate-600 mt-1">
+                  <p className="text-xs text-emerald-100 mt-1">
                     {language === 'ar' ? 'انقر لبدء محادثة مباشرة الآن 💬' : 'Click to send a direct message now 💬'}
                   </p>
                 </div>
@@ -120,15 +120,15 @@ export default function Contact() {
               return (
                 <div
                   key={item.id}
-                  className="glass-panel p-5 rounded-2xl border border-white/10 flex items-center justify-between group"
+                  className="glass-panel p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-950 flex items-center justify-between group shadow-sm"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-xl bg-slate-900 text-amber-400 border border-white/5">
+                    <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-amber-600 dark:text-amber-400 border border-slate-200 dark:border-white/5">
                       <IconComp className="w-5 h-5" />
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-slate-400">{item.label}</div>
-                      <div className="text-sm font-semibold text-white light:text-slate-900">
+                      <div className="text-xs font-bold text-slate-500 dark:text-slate-400">{item.label}</div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white">
                         {item.value}
                       </div>
                     </div>
@@ -137,13 +137,13 @@ export default function Contact() {
                   {item.action === 'copy' ? (
                     <button
                       onClick={() => copyToClipboard(item.value, item.id)}
-                      className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition-colors border border-white/5 text-xs flex items-center gap-1.5"
+                      className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors border border-slate-200 dark:border-white/5 text-xs flex items-center gap-1.5 font-bold"
                       aria-label="Copy"
                     >
                       {copiedField === item.id ? (
                         <>
-                          <Check className="w-4 h-4 text-emerald-400" />
-                          <span className="text-emerald-400 font-bold">{t.contact.copied}</span>
+                          <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                          <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t.contact.copied}</span>
                         </>
                       ) : (
                         <>
@@ -157,7 +157,7 @@ export default function Contact() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 transition-colors border border-white/5"
+                      className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors border border-slate-200 dark:border-white/5"
                     >
                       <ExternalLink className="w-4 h-4" />
                     </a>
@@ -168,17 +168,17 @@ export default function Contact() {
           </div>
 
           {/* Direct Form sending message via WhatsApp (7 Cols) */}
-          <div className="lg:col-span-7 glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 reveal">
+          <div className="lg:col-span-7 glass-panel p-8 sm:p-10 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-950 shadow-sm reveal">
             <div className="flex items-center gap-2 mb-6">
-              <Sparkles className="w-5 h-5 text-emerald-400" />
-              <h3 className="text-xl font-serif font-bold text-white">
+              <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="text-xl font-serif font-bold text-slate-900 dark:text-white">
                 {language === 'ar' ? 'إرسال رسالة مباشرة للواتساب' : 'Send Message to WhatsApp'}
               </h3>
             </div>
 
             <form onSubmit={handleWhatsAppSubmit} className="space-y-6">
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                   {language === 'ar' ? 'الاسم الكامل' : 'Full Name'} *
                 </label>
                 <input
@@ -187,12 +187,12 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={language === 'ar' ? 'مثال: أحمد علي' : 'e.g. Alex Johnson'}
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                   {language === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
                 </label>
                 <input
@@ -200,12 +200,12 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                   {language === 'ar' ? 'نص الرسالة' : 'Your Message'} *
                 </label>
                 <textarea
@@ -218,13 +218,13 @@ export default function Contact() {
                       ? 'اكتب تفاصيل مشروعك أو استفسارك هنا...'
                       : 'Describe your project or inquiry...'
                   }
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors text-sm resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-xl shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 group"
+                className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 group"
               >
                 <Icon icon="mdi:whatsapp" className="text-xl" />
                 <span>{language === 'ar' ? 'إرسال مباشر عبر واتساب 💬' : 'Send via WhatsApp 💬'}</span>
