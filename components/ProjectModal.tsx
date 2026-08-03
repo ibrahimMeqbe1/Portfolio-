@@ -4,6 +4,7 @@ import React from 'react';
 import { Project } from '@/lib/types';
 import { usePortfolioTheme } from './ThemeContext';
 import { X, ExternalLink, Tag, Sparkles, Video } from 'lucide-react';
+import { Icon } from '@iconify/react';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -83,7 +84,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Modal Footer / Actions */}
         <div className="p-6 border-t border-slate-800 light:border-slate-200 bg-slate-900/60 light:bg-slate-100/60 flex items-center justify-between flex-wrap gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
+            {project.tiktokUrl && (
+              <a
+                href={project.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-slate-900 border border-rose-500/40 hover:bg-rose-950/40 shadow-md transition-all"
+              >
+                <Icon icon="ic:baseline-tiktok" className="text-lg text-rose-400" />
+                <span>TikTok Channel ↗</span>
+              </a>
+            )}
+
             {project.youtubeUrl && (
               <a
                 href={project.youtubeUrl}

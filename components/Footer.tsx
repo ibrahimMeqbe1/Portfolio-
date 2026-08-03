@@ -12,9 +12,11 @@ export default function Footer() {
   };
 
   const socialButtons = [
+    { name: 'WhatsApp', url: 'https://wa.me/970597163242', icon: '💬' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@osamameqbel', icon: '🎵' },
     { name: 'Behance', url: 'https://www.behance.net/ibrahimmeqbel', icon: '🎨' },
     { name: 'GitHub', url: 'https://github.com/ibrahimMeqbe1', icon: '💻' },
-    { name: 'Fiverr', url: 'http://www.fiverr.com/ibrahimmeqbel', icon: '🟢' },
+    { name: 'YouTube', url: 'https://www.youtube.com/channel/UC8NABVTBxMxjNZDirER7XsQ', icon: '📺' },
     { name: 'Facebook', url: 'http://facebook.com/IbrahimAMeqbel', icon: '📘' },
     { name: 'Email', url: 'mailto:ibrahimmeqbel2@gmail.com', icon: '📧' },
   ];
@@ -42,14 +44,14 @@ export default function Footer() {
         </div>
 
         {/* Social Icons & Back to top */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 flex-wrap justify-center">
           {socialButtons.map((btn, idx) => (
             <a
               key={idx}
               href={btn.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2.5 rounded-full bg-slate-900 light:bg-slate-200 hover:bg-sky-500/20 text-sm transition-all hover:scale-110"
+              className="p-2.5 rounded-full bg-slate-900 light:bg-slate-200 hover:bg-amber-500/20 text-sm transition-all hover:scale-110"
               title={btn.name}
             >
               {btn.icon}
@@ -58,7 +60,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="p-2.5 rounded-full bg-sky-500 text-white shadow-lg hover:bg-sky-400 transition-all hover:scale-110 ml-2"
+            className="p-2.5 rounded-full bg-amber-400 text-slate-950 shadow-lg hover:bg-amber-300 transition-all hover:scale-110 ml-2"
             aria-label="Scroll to top"
             title="Scroll to top"
           >

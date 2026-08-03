@@ -344,8 +344,27 @@ export const projectsData: Project[] = [
     },
     image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808/7df73b176995081.Y3JvcCwxMzgwLDEwODAsMTM4NCww.png',
     youtubeUrl: 'https://www.youtube.com/channel/UC8NABVTBxMxjNZDirER7XsQ',
+    tiktokUrl: 'https://www.tiktok.com/@osamameqbel',
     behanceUrl: 'https://www.behance.net/gallery/176995081/Social-Media-Designs',
-    tags: ['YouTube', 'Premiere Pro', 'After Effects', 'Cinematography'],
+    tags: ['TikTok', 'YouTube', 'Premiere Pro', 'After Effects', 'Cinematography'],
+    featured: true,
+  },
+  {
+    id: 'tiktok-osamameqbel',
+    title: {
+      en: 'Osama Moqbel TikTok Channel — Directing, Filming & Editing',
+      ar: 'حساب تيك توك Osama Moqbel (إخراج، تصوير ومونتاج)',
+    },
+    category: 'video',
+    categoryLabel: { en: 'Social Video · TikTok Production', ar: 'محتوى تيك توك · إخراج ومونتاج' },
+    type: { en: 'Video Directing & Editing', ar: 'تصوير ومونتاج إبداعي' },
+    description: {
+      en: 'Directed, filmed, and edited social media videos for @osamameqbel TikTok channel with millions of views.',
+      ar: 'إخراج وتصوير ومونتاج المقاطع المرئية لحساب تيك توك osamameqbel@ وبناء المحتوى المرئي بأسلوب سينمائي جذاب.',
+    },
+    image: 'https://mir-s3-cdn-cf.behance.net/projects/max_808/7df73b176995081.Y3JvcCwxMzgwLDEwODAsMTM4NCww.png',
+    tiktokUrl: 'https://www.tiktok.com/@osamameqbel',
+    tags: ['TikTok', 'Cinematography', 'Video Editing', 'Premiere Pro'],
     featured: true,
   },
 ];

@@ -12,6 +12,7 @@ export interface Project {
   image: string;
   behanceUrl?: string;
   youtubeUrl?: string;
+  tiktokUrl?: string;
   githubUrl?: string;
   tags: string[];
   featured?: boolean;

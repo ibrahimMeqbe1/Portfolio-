@@ -17,6 +17,7 @@ export default function Projects() {
     { key: 'web', label: t.projects.filterWeb },
     { key: 'uiux', label: t.projects.filterUiux },
     { key: 'graphic', label: t.projects.filterGraphic },
+    { key: 'video', label: language === 'ar' ? 'إنتاج ومونتاج فيديو' : 'Video & Media' },
   ];
 
   const filteredProjects = activeFilter === 'all'
@@ -115,7 +116,7 @@ export default function Projects() {
 
                 {/* Project Tags & Action Links */}
                 <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                  <div className="flex flex-wrap gap-1.5 max-w-[65%]">
+                  <div className="flex flex-wrap gap-1.5 max-w-[60%]">
                     {project.tags.slice(0, 3).map((tag, idx) => (
                       <span
                         key={idx}
@@ -126,40 +127,52 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 flex-wrap justify-end">
+                    {project.tiktokUrl && (
+                      <a
+                        href={project.tiktokUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-400 hover:text-rose-300 transition-colors"
+                      >
+                        <span>TikTok</span>
+                        <ArrowUpRight className={`w-3 h-3 ${isRtl ? 'rotate-270' : ''}`} />
+                      </a>
+                    )}
+
                     {project.youtubeUrl && (
                       <a
                         href={project.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-red-400 hover:text-red-300 transition-colors"
                       >
                         <span>YouTube</span>
-                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                        <ArrowUpRight className={`w-3 h-3 ${isRtl ? 'rotate-270' : ''}`} />
                       </a>
                     )}
 
-                    {project.behanceUrl && (
+                    {project.behanceUrl && !project.tiktokUrl && (
                       <a
                         href={project.behanceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 hover:text-amber-300 transition-colors"
                       >
                         <span>Behance</span>
-                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                        <ArrowUpRight className={`w-3 h-3 ${isRtl ? 'rotate-270' : ''}`} />
                       </a>
                     )}
 
-                    {project.githubUrl && !project.behanceUrl && !project.youtubeUrl && (
+                    {project.githubUrl && !project.behanceUrl && !project.youtubeUrl && !project.tiktokUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-400 hover:text-sky-300 transition-colors"
                       >
                         <span>GitHub</span>
-                        <ArrowUpRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-270' : ''}`} />
+                        <ArrowUpRight className={`w-3 h-3 ${isRtl ? 'rotate-270' : ''}`} />
                       </a>
                     )}
                   </div>
