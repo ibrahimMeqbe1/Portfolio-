@@ -639,10 +639,10 @@ export const certsData: Certification[] = [
 export const testimonialsData: Testimonial[] = [
   {
     id: 't1',
-    name: { en: 'Eng. Tareq Al-Haddad', ar: 'م. طارق الحداد' },
+    name: { en: 'Eng. Mahmoud El-Ostaz', ar: 'م. محمود الأستاذ' },
     role: { en: 'Co-Founder & Tech Lead', ar: 'شريك مؤسس ومدير تقني' },
     company: { en: 'Osta App (Acquired)', ar: 'تطبيق أسطى (تم الاستحواذ عليه)' },
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+    avatar: '/mahmoud_ostaz.jpg',
     content: {
       en: 'Ibrahim led the UI/UX design of Osta App with unparalleled precision. His ability to balance user simplicity with scalable design tokens played a direct role in our successful acquisition.',
       ar: 'قاد إبراهيم تصميم تجربة المستخدم والواجهات لتطبيق أسطى باحترافية عالية ودقة متناهية. كان لاهتمامه بالتفاصيل وتجربة المستخدم دور جوهري في إنجاح الاستحواذ على المشروع.',
@@ -652,12 +652,12 @@ export const testimonialsData: Testimonial[] = [
   {
     id: 't2',
     name: { en: 'Dr. Mahmoud Saleh', ar: 'د. محمود صالح' },
-    role: { en: 'Government Systems Consultant', ar: 'مستشار تطوير الأنظمة الحكومية' },
-    company: { en: 'Government Systems Project', ar: 'مشروع تصميم وتطوير الأنظمة الحكومية' },
+    role: { en: 'Enterprise Systems Consultant', ar: 'مستشار تطوير الأنظمة والمؤسسات' },
+    company: { en: 'Enterprise Web Systems Project', ar: 'مشروع تصميم وتطوير الأنظمة البرمجية' },
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
     content: {
       en: 'Extremely efficient in building React & TypeScript dashboards. Ibrahim transformed complex performance evaluation metrics into smooth, accessible, RTL Arabic web systems.',
-      ar: 'كفاءة استثنائية في بناء لوحات التحكم وأنظمة الويب المتقدمة بـ React و TypeScript. نجح إبراهيم في تحويل معايير تقييم الأداء المعقدة إلى أنظمة حكومية سلسة وآمنة.',
+      ar: 'كفاءة استثنائية في بناء لوحات التحكم وأنظمة الويب المتقدمة بـ React و TypeScript. نجح إبراهيم في تحويل معايير تقييم الأداء المعقدة إلى أنظمة برمجية سلسة وآمنة.',
     },
     rating: 5,
   },
@@ -666,7 +666,7 @@ export const testimonialsData: Testimonial[] = [
     name: { en: 'Osama Moqbel', ar: 'أسامة مقبل' },
     role: { en: 'Media Producer & Host', ar: 'منتج ومقدم برامج' },
     company: { en: 'Khurbashat Filistiniya & TikTok', ar: 'برنامج خربشات فلسطينية وحساب تيك توك' },
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
+    avatar: '/osama_moqbel.jpg',
     content: {
       en: 'Ibrahim handled full directing, filming, and editing for Khurbashat Filistiniya with creative cinema grade quality that generated millions of views across YouTube and TikTok.',
       ar: 'إبراهيم أدار الإخراج والتصوير والمونتاج بالكامل لبرنامج خربشات فلسطينية بأسلوب إبداعي وبصمة سينمائية حققت ملايين المشاهدات على يوتيوب وتيك توك.',
