@@ -51,6 +51,13 @@ export default function RootLayout({
       dir="rtl"
       className={`${inter.variable} ${cairo.variable} ${cormorant.variable} dark`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727861211870198"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased selection:bg-amber-500 selection:text-slate-950 bg-[#0b0e12] text-white">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
