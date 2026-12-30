@@ -27,9 +27,9 @@ export default function Navbar() {
     { href: '#impact', label: t.nav.impact },
     { href: '#skills', label: t.nav.skills },
     { href: '#projects', label: t.nav.projects },
+    { href: '#showcase', label: language === 'ar' ? 'مركز العروض' : 'Showcase' },
     { href: '#github', label: t.nav.github },
     { href: '#timeline', label: t.nav.timeline },
-    { href: '#certs', label: t.nav.certs },
     { href: '#contact', label: t.nav.contact },
   ];
 

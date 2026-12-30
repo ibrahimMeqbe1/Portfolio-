@@ -9,6 +9,7 @@ import ImpactMetrics from '@/components/ImpactMetrics';
 import CodeConsole from '@/components/CodeConsole';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
+import ShowcaseHub from '@/components/ShowcaseHub';
 import GithubProjects from '@/components/GithubProjects';
 import Timeline from '@/components/Timeline';
 import Certifications from '@/components/Certifications';
@@ -50,6 +51,7 @@ export default function Home() {
       <CodeConsole />
       <Skills />
       <Projects />
+      <ShowcaseHub />
       <GithubProjects />
       <Timeline />
       <Certifications />

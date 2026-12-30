@@ -68,6 +68,18 @@ export default function CommandPalette() {
       },
     },
     {
+      id: 'showcase',
+      label:
+        language === 'ar'
+          ? 'مركز العروض وروابط المواقع والـ PowerPoint'
+          : 'Showcase Hub (Websites, PowerPoint & Media Links)',
+      icon: Folder,
+      action: () => {
+        document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' });
+        setIsOpen(false);
+      },
+    },
+    {
       id: 'projects',
       label:
         language === 'ar'
