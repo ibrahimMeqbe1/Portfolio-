@@ -20,18 +20,25 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  title: 'Ibrahim Meqbel | Frontend Engineer & UI/UX Designer',
+  title: 'Ibrahim Meqbel | Frontend Engineer, QA Specialist & UI/UX Designer',
   description:
-    'Nocturnal digital portfolio of Ibrahim Meqbel — Frontend Engineer, UI/UX Designer & Content Creator from Gaza, Palestine. Co-founder of Osta App (Acquired).',
+    'Portfolio of Ibrahim Meqbel — Frontend Engineer (React, Next.js, Vue 3, TypeScript), QA Specialist & UI/UX Designer from Gaza, Palestine. Builder of Ministry of National Economy platforms, Nasaq, and Co-founder of Osta App (Acquired).',
   keywords: [
     'Ibrahim Meqbel',
-    'Frontend Developer',
+    'Frontend Engineer',
+    'QA Engineer',
     'React',
+    'Next.js',
+    'Vue 3',
     'TypeScript',
+    'Tailwind CSS',
+    'Playwright',
+    'Vitest',
     'UI/UX Design',
     'Figma',
     'Osta App',
-    'Next.js',
+    'Nasaq',
+    'Wafir Platform',
     'Gaza',
     'Palestine',
   ],

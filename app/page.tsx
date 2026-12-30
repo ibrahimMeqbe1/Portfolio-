@@ -2,8 +2,10 @@
 
 import React, { useEffect } from 'react';
 import Navbar from '@/components/Navbar';
+import ScrollProgress from '@/components/ScrollProgress';
 import Hero from '@/components/Hero';
 import About from '@/components/About';
+import ImpactMetrics from '@/components/ImpactMetrics';
 import CodeConsole from '@/components/CodeConsole';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
@@ -39,10 +41,12 @@ export default function Home() {
 
   return (
     <main className="min-h-screen relative overflow-x-hidden bg-[#0b0e12] text-white">
+      <ScrollProgress />
       <FloatingBackground />
       <Navbar />
       <Hero />
       <About />
+      <ImpactMetrics />
       <CodeConsole />
       <Skills />
       <Projects />

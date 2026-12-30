@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { usePortfolioTheme } from './ThemeContext';
-import { Mail, Phone, ExternalLink, Copy, Check, Send, Sparkles, MessageSquare } from 'lucide-react';
+import { Mail, Phone, ExternalLink, Copy, Check, Sparkles, MessageSquare } from 'lucide-react';
 import { Icon } from '@iconify/react';
 
 export default function Contact() {

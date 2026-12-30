@@ -24,6 +24,7 @@ export default function Navbar() {
   const navLinks = [
     { href: '#home', label: t.nav.home },
     { href: '#about', label: t.nav.about },
+    { href: '#impact', label: t.nav.impact },
     { href: '#skills', label: t.nav.skills },
     { href: '#projects', label: t.nav.projects },
     { href: '#github', label: t.nav.github },
@@ -87,7 +88,7 @@ export default function Navbar() {
             className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all"
           >
             <MessageSquare className="w-3.5 h-3.5" />
-            <span>واتساب</span>
+            <span>{language === 'ar' ? 'واتساب' : 'WhatsApp'}</span>
           </a>
 
           {/* Language Switcher */}

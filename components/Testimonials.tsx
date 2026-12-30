@@ -3,7 +3,7 @@
 import React from 'react';
 import { usePortfolioTheme } from './ThemeContext';
 import { testimonialsData } from '@/lib/data';
-import { Star, Quote, Sparkles } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 
 export default function Testimonials() {
   const { language } = usePortfolioTheme();
@@ -47,7 +47,7 @@ export default function Testimonials() {
 
               {/* Body Content */}
               <p className="text-slate-300 light:text-slate-700 text-sm leading-relaxed mb-8 italic">
-                "{item.content[language]}"
+                &ldquo;{item.content[language]}&rdquo;
               </p>
 
               {/* Author Info */}

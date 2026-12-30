@@ -1,4 +1,3 @@
-'use me';
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
@@ -17,18 +16,20 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('ar'); // Default to Arabic as requested
-  const [theme, setTheme] = useState<Theme>('dark'); // Default to obsidian dark
+  const [language, setLanguage] = useState<Language>('ar');
+  const [theme, setTheme] = useState<Theme>('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('portfolio_lang') as Language;
-    const savedTheme = localStorage.getItem('portfolio_theme') as Theme;
+    const id = requestAnimationFrame(() => {
+      const savedLang = localStorage.getItem('portfolio_lang') as Language | null;
+      const savedTheme = localStorage.getItem('portfolio_theme') as Theme | null;
 
-    if (savedLang) setLanguage(savedLang);
-    if (savedTheme) setTheme(savedTheme);
-
-    setMounted(true);
+      if (savedLang === 'en' || savedLang === 'ar') setLanguage(savedLang);
+      if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
+      setMounted(true);
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   useEffect(() => {

@@ -3,7 +3,7 @@
 import React from 'react';
 import { usePortfolioTheme } from './ThemeContext';
 import { timelineData } from '@/lib/data';
-import { Briefcase, Rocket, GraduationCap, Calendar, CheckCircle2 } from 'lucide-react';
+import { Briefcase, Rocket, GraduationCap, Calendar } from 'lucide-react';
 
 export default function Timeline() {
   const { t, language } = usePortfolioTheme();

@@ -1,31 +1,31 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { usePortfolioTheme } from './ThemeContext';
 import { Terminal, ShieldCheck, Cpu, Zap } from 'lucide-react';
 
 const manifestoLinesEn = [
-  "Crafting high-performance Frontend architectures with React & TypeScript.",
-  "Translating complex government & enterprise workflows into calm, intuitive digital spaces.",
-  "Low-latency tranquility keeps interfaces responsive even under high data volume.",
+  "Crafting high-performance Frontend architectures with React, Next.js, Vue 3 & TypeScript.",
+  "Delivering 42% of Ministry Media Portal commits & 258+ automated QA tests (99.2% pass).",
+  "Translating complex national & humanitarian workflows into calm, accessible RTL Arabic interfaces.",
   "Co-founder of Osta App (Acquired) — balancing product design, user strategy, and execution.",
-  "Artisanal digital craftsmanship rewards precision, speed, and sharp editorial focus.",
+  "Zero console errors, Lighthouse 93 accessibility, and resilient production craftsmanship.",
 ];
 
 const manifestoLinesAr = [
-  "هندسة وتطوير واجهات فرونت إند عالية الكفاءة باستعمال React و TypeScript.",
-  "تحويل الأنظمة الحكومية والبرمجية المعقدة إلى مساحات رقمية سلسة وهادئة.",
-  "سرعة الاستجابة الهادئة تضمن سلاسة الواجهات حتى تحت أشد ضغوط البيانات.",
+  "هندسة وتطوير واجهات أمامية عالية الكفاءة باستخدام React و Next.js و Vue 3 و TypeScript.",
+  "تحقيق 42% من كوميتات بوابة الوزارة وبناء وتشغيل +258 اختبار جودة آلي (نجاح 99.2%).",
+  "تحويل الأنظمة الوطنية والإنسانية المعقدة إلى واجهات عربية RTL سلسة وسريعة الاستجابة.",
   "الشريك المؤسس لتطبيق أسطى (المُستحوذ عليه) — دمج بين إستراتيجية المنتج والتصميم المتقن.",
-  "البرمجة الإبداعية تكافئ الدقة، السرعة، والتركيز الجمالي العالي.",
+  "صفر أخطاء في وحدة التحكم، وصولية Lighthouse 93، وكود إنتاجي موثوق وقابل للتوسع.",
 ];
 
 export default function CodeConsole() {
-  const { language, t } = usePortfolioTheme();
+  const { language } = usePortfolioTheme();
   const [terminalText, setTerminalText] = useState("");
-  const lines = language === 'ar' ? manifestoLinesAr : manifestoLinesEn;
 
   useEffect(() => {
+    const lines = language === 'ar' ? manifestoLinesAr : manifestoLinesEn;
     let cancelled = false;
     let lineIndex = 0;
     let charIndex = 0;
@@ -148,7 +148,7 @@ export default function CodeConsole() {
                   <span>{language === 'ar' ? 'جودة وتكامل الكود' : 'ENGINEERING CRAFT'}</span>
                 </div>
                 <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white">
-                  React & TS
+                  React · Vue · TS
                 </div>
                 <p className="mt-2 text-xs text-slate-300 light:text-slate-600 leading-relaxed">
                   {language === 'ar'

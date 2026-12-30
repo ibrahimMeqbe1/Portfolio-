@@ -1,6 +1,11 @@
 export type Language = 'en' | 'ar';
 export type Theme = 'dark' | 'light';
 
+export interface ProjectMetric {
+  value: string;
+  label: { en: string; ar: string };
+}
+
 export interface Project {
   id: string;
   title: { en: string; ar: string };
@@ -9,7 +14,11 @@ export interface Project {
   type: { en: string; ar: string };
   description: { en: string; ar: string };
   longDescription?: { en: string; ar: string };
-  image: string;
+  highlights?: { en: string[]; ar: string[] };
+  metrics?: ProjectMetric[];
+  image?: string;
+  accent?: 'amber' | 'emerald' | 'sky' | 'violet' | 'rose';
+  demoUrl?: string;
   behanceUrl?: string;
   youtubeUrl?: string;
   tiktokUrl?: string;
@@ -23,19 +32,32 @@ export interface GithubRepo {
   name: string;
   title: { en: string; ar: string };
   description: { en: string; ar: string };
+  highlights?: { en: string[]; ar: string[] };
   language: string;
+  category: 'web' | 'qa' | 'mobile' | 'automation';
   url: string;
   demoUrl?: string;
   stars?: number;
+  updatedAt: string;
   tags: string[];
+  featured?: boolean;
 }
 
 export interface Skill {
   id: string;
   name: string;
+  group: 'web' | 'qa' | 'design' | 'media' | 'data';
   category: { en: string; ar: string };
   level: number;
   icon: string;
+}
+
+export interface ImpactMetric {
+  id: string;
+  value: string;
+  label: { en: string; ar: string };
+  sublabel: { en: string; ar: string };
+  accent: 'amber' | 'emerald' | 'sky' | 'violet';
 }
 
 export interface TimelineItem {
