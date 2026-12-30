@@ -41,7 +41,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen relative overflow-x-hidden bg-[#0b0e12] text-white">
+    <main className="min-h-screen relative overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors duration-300">
       <ScrollProgress />
       <FloatingBackground />
       <Navbar />

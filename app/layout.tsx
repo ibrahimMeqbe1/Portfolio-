@@ -65,7 +65,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="antialiased selection:bg-amber-500 selection:text-slate-950 bg-[#0b0e12] text-white">
+      <body className="antialiased selection:bg-amber-500 selection:text-slate-950 bg-[var(--bg-primary)] text-[var(--text-main)]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

@@ -9,14 +9,14 @@ export default function Testimonials() {
   const { language } = usePortfolioTheme();
 
   return (
-    <section className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+    <section className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 light:from-slate-100 light:via-white light:to-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full inline-block border border-amber-500/20">
             {language === 'ar' ? 'آراء وتوصيات الشركاء' : 'CLIENT & TEAM ENDORSEMENTS'}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white">
+          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white light:text-slate-900">
             {language === 'ar' ? 'ماذا يقول عني زملائي وشركاء العمل' : 'What Leaders & Co-Founders Say'}
           </h2>
           <p className="text-sm sm:text-base text-slate-300 light:text-slate-700 leading-relaxed">
@@ -58,11 +58,11 @@ export default function Testimonials() {
                   className="w-12 h-12 rounded-full object-cover border-2 border-amber-400/50 shadow-md"
                 />
                 <div>
-                  <h4 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors">
+                  <h4 className="text-base font-bold text-white light:text-slate-900 group-hover:text-amber-300 light:group-hover:text-amber-700 transition-colors">
                     {item.name[language]}
                   </h4>
-                  <p className="text-xs text-amber-400/90 font-semibold">{item.role[language]}</p>
-                  <p className="text-[11px] text-slate-400">{item.company[language]}</p>
+                  <p className="text-xs text-amber-400/90 light:text-amber-700 font-semibold">{item.role[language]}</p>
+                  <p className="text-[11px] text-slate-400 light:text-slate-600">{item.company[language]}</p>
                 </div>
               </div>
             </div>

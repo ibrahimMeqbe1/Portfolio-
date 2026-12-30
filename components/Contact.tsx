@@ -71,14 +71,14 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
+    <section id="contact" className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 light:from-slate-100 light:via-white light:to-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="reveal text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full inline-block border border-emerald-500/20">
             {t.contact.label}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white">
+          <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white light:text-slate-900">
             {t.contact.title}
           </h2>
           <p className="text-sm sm:text-base text-slate-300 light:text-slate-700 leading-relaxed">
@@ -171,14 +171,14 @@ export default function Contact() {
           <div className="lg:col-span-7 glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 reveal">
             <div className="flex items-center gap-2 mb-6">
               <Sparkles className="w-5 h-5 text-emerald-400" />
-              <h3 className="text-xl font-serif font-bold text-white">
+              <h3 className="text-xl font-serif font-bold text-white light:text-slate-900">
                 {language === 'ar' ? 'إرسال رسالة مباشرة للواتساب' : 'Send Message to WhatsApp'}
               </h3>
             </div>
 
             <form onSubmit={handleWhatsAppSubmit} className="space-y-6">
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-400 light:text-slate-700 mb-2">
                   {language === 'ar' ? 'الاسم الكامل' : 'Full Name'} *
                 </label>
                 <input
@@ -187,12 +187,12 @@ export default function Contact() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder={language === 'ar' ? 'مثال: أحمد علي' : 'e.g. Alex Johnson'}
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 light:bg-white border border-white/10 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-emerald-400 transition-colors text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-400 light:text-slate-700 mb-2">
                   {language === 'ar' ? 'البريد الإلكتروني' : 'Email Address'}
                 </label>
                 <input
@@ -200,12 +200,12 @@ export default function Contact() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 light:bg-white border border-white/10 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-emerald-400 transition-colors text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-2">
+                <label className="block text-xs font-bold text-slate-400 light:text-slate-700 mb-2">
                   {language === 'ar' ? 'نص الرسالة' : 'Your Message'} *
                 </label>
                 <textarea
@@ -218,7 +218,7 @@ export default function Contact() {
                       ? 'اكتب تفاصيل مشروعك أو استفسارك هنا...'
                       : 'Describe your project or inquiry...'
                   }
-                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 border border-white/10 text-white focus:outline-none focus:border-emerald-400 transition-colors text-sm resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl bg-slate-950/80 light:bg-white border border-white/10 light:border-slate-300 text-white light:text-slate-900 focus:outline-none focus:border-emerald-400 transition-colors text-sm resize-none"
                 />
               </div>
 

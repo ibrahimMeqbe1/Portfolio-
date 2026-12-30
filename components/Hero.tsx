@@ -45,7 +45,7 @@ export default function Hero() {
 
         {/* Role Subtitle */}
         <div className="max-w-3xl mx-auto mb-8">
-          <p className="text-base sm:text-xl font-semibold text-amber-400/95 mb-3">
+          <p className="text-base sm:text-xl font-semibold text-amber-400/95 light:text-amber-700 mb-3">
             {t.hero.role}
           </p>
           <p className="text-sm sm:text-lg text-slate-300 light:text-slate-600 leading-relaxed font-normal">
@@ -80,7 +80,7 @@ export default function Hero() {
             href="https://wa.me/970597163242"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-emerald-400 light:text-emerald-700 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-all"
           >
             <MessageSquare className="w-4 h-4" />
             <span>{language === 'ar' ? 'واتساب مباشر' : 'WhatsApp'}</span>
@@ -88,7 +88,7 @@ export default function Hero() {
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-slate-200 light:text-slate-800 glass-panel hover:bg-white/10 transition-all border border-white/10"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-slate-200 light:text-slate-900 glass-panel hover:bg-white/10 light:hover:bg-slate-200/80 transition-all border border-white/10 light:border-slate-300"
           >
             <Mail className="w-4 h-4 text-amber-400" />
             <span>{t.hero.contactBtn}</span>

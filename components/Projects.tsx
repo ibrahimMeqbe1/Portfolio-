@@ -53,7 +53,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950"
+      className="py-24 relative z-10 bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950 light:from-slate-100 light:via-white light:to-slate-100"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -62,7 +62,7 @@ export default function Projects() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full inline-block mb-3 border border-amber-500/20">
               {t.projects.label}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-serif font-extrabold text-white light:text-slate-900 leading-tight">
               {t.projects.title}
             </h2>
           </div>
@@ -201,7 +201,7 @@ export default function Projects() {
                       {project.tags.slice(0, 3).map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] font-mono font-semibold text-amber-300/90 bg-slate-900 light:bg-slate-200 px-2 py-0.5 rounded-md border border-white/5"
+                          className="text-[10px] font-mono font-semibold text-amber-300/90 light:text-amber-800 bg-slate-900 light:bg-amber-50 px-2 py-0.5 rounded-md border border-white/5 light:border-amber-200"
                         >
                           {tag}
                         </span>

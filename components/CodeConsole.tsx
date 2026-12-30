@@ -67,7 +67,7 @@ export default function CodeConsole() {
             <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full inline-block mb-3 border border-amber-500/20">
               The Code Console
             </span>
-            <h2 className="text-3xl sm:text-5xl font-serif font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-serif font-extrabold tracking-tight text-white light:text-slate-900 leading-tight">
               {language === 'ar' ? 'منطق البرمجة والتصميم المباشر' : 'A developer manifesto written in real time.'}
             </h2>
           </div>
@@ -117,7 +117,7 @@ export default function CodeConsole() {
                   <Zap className="w-3.5 h-3.5 text-amber-400" />
                   <span>{language === 'ar' ? 'سرعة الاستجابة' : 'LATENCY POSTURE'}</span>
                 </div>
-                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white">
+                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white light:text-slate-900">
                   {language === 'ar' ? 'فائقة السرعة' : 'Low Latency'}
                 </div>
                 <p className="mt-2 text-xs text-slate-300 light:text-slate-600 leading-relaxed">
@@ -132,7 +132,7 @@ export default function CodeConsole() {
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
                   <span>{language === 'ar' ? 'معايير الأنظمة الحكومية' : 'ENTERPRISE & GOVT STANDARDS'}</span>
                 </div>
-                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white">
+                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white light:text-slate-900">
                   {language === 'ar' ? '100% إنتاجية' : 'Production Grade'}
                 </div>
                 <p className="mt-2 text-xs text-slate-300 light:text-slate-600 leading-relaxed">
@@ -147,7 +147,7 @@ export default function CodeConsole() {
                   <Cpu className="w-3.5 h-3.5 text-emerald-400" />
                   <span>{language === 'ar' ? 'جودة وتكامل الكود' : 'ENGINEERING CRAFT'}</span>
                 </div>
-                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white">
+                <div className="mt-2 text-3xl sm:text-4xl font-serif font-black text-white light:text-slate-900">
                   React · Vue · TS
                 </div>
                 <p className="mt-2 text-xs text-slate-300 light:text-slate-600 leading-relaxed">
