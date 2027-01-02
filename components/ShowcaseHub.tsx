@@ -73,7 +73,8 @@ export default function ShowcaseHub() {
       item.mediaType === 'pptx' ||
       item.mediaType === 'slides' ||
       item.mediaType === 'video' ||
-      item.mediaType === 'image'
+      item.mediaType === 'image' ||
+      Boolean(item.pptxPath)
     );
   });
 
@@ -210,13 +211,19 @@ export default function ShowcaseHub() {
                   )}
 
                   {/* Type Badge */}
-                  <div className="absolute top-3.5 left-3.5 rtl:left-auto rtl:right-3.5">
+                  <div className="absolute top-3.5 left-3.5 rtl:left-auto rtl:right-3.5 flex items-center gap-1.5 flex-wrap">
                     <span
                       className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full border backdrop-blur-md ${meta.badgeClass}`}
                     >
                       <MediaIcon className="w-3.5 h-3.5" />
                       <span>{meta.label[language]}</span>
                     </span>
+                    {item.mediaType === 'website' && item.pptxPath && (
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full border backdrop-blur-md text-amber-300 bg-amber-500/15 border-amber-500/30">
+                        <Presentation className="w-3 h-3" />
+                        <span>+ PPTX</span>
+                      </span>
+                    )}
                   </div>
                 </Link>
 

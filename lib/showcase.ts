@@ -75,6 +75,7 @@ export const showcaseItems: ShowcaseItem[] = [
     },
     date: 'Dec 2026',
     liveUrl: 'https://dukkanak-pos.vercel.app',
+    pptxPath: '/showcase/presentations/dukkanak-pos-deck.pptx',
     tags: ['Next.js 16', 'TypeScript', 'Supabase', 'Realtime', 'POS SaaS'],
     highlights: {
       en: [
@@ -107,6 +108,7 @@ export const showcaseItems: ShowcaseItem[] = [
     },
     date: 'Dec 2026',
     liveUrl: 'https://egreeq-cafe.vercel.app',
+    pptxPath: '/showcase/presentations/egreeq-cafe-deck.pptx',
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cafe System', 'RTL UI'],
     highlights: {
       en: [
@@ -137,6 +139,7 @@ export const showcaseItems: ShowcaseItem[] = [
     },
     date: 'Dec 2026',
     liveUrl: 'https://sawa-gifts.vercel.app',
+    pptxPath: '/showcase/presentations/sawa-gifts-deck.pptx',
     tags: ['Next.js 16', 'Supabase', 'E-Commerce', 'Gift Builder', 'Tailwind CSS'],
     highlights: {
       en: [
@@ -260,6 +263,7 @@ export const showcaseItems: ShowcaseItem[] = [
     },
     date: 'Sep 2026',
     liveUrl: 'https://nasaq.ibrahim-showcase-studio.workers.dev',
+    pptxPath: '/showcase/presentations/nasaq-deck.pptx',
     githubUrl: 'https://github.com/ibrahimMeqbe1/Nasaq',
     tags: ['Next.js 16', 'Supabase', 'PostgreSQL', 'Cloudflare', 'Humanitarian'],
     accent: 'sky',
@@ -281,8 +285,74 @@ export const showcaseItems: ShowcaseItem[] = [
     },
     date: 'Dec 2026',
     liveUrl: 'https://camp-phase2.vercel.app',
+    pptxPath: '/showcase/presentations/camp-phase2-deck.pptx',
     tags: ['Next.js', 'Relief Ops', 'Data Management', 'RTL Arabic'],
     accent: 'emerald',
+  },
+  {
+    slug: 'wafir-platform',
+    mediaType: 'pptx',
+    title: {
+      en: 'Wafir National Training Platform — Ministry of National Economy',
+      ar: 'منصة «وافر» الوطنية للتدريب — وزارة الاقتصاد الوطني',
+    },
+    subtitle: {
+      en: 'Executive PowerPoint Presentation · Vue 3, TypeScript & QA Lead',
+      ar: 'عرض PowerPoint تفصيلي · Vue 3 و TypeScript وقيادة QA',
+    },
+    description: {
+      en: 'Detailed project presentation covering the Wafir National Training Platform built for the Palestinian Ministry of National Economy: /reports, /students, /complaints modules, official Print & ExcelJS/Word export engine, 258 Vitest tests (99.2% pass), and Lighthouse 93 accessibility.',
+      ar: 'عرض PowerPoint تفصيلي يشرح مشروع منصة «وافر» الوطنية للتدريب لوزارة الاقتصاد الوطني الفلسطيني: تطوير شاشات التقارير والطلبة والشكاوى الرقابية، محرك الطباعة والتصدير الرسمي لـ Excel/Word، تشغيل 258 اختبار Vitest (نجاح 99.2%)، ودرجة وصولية Lighthouse 93.',
+    },
+    date: 'Oct – Dec 2026',
+    pptxPath: '/showcase/presentations/wafir-platform-deck.pptx',
+    tags: ['Vue 3', 'TypeScript', 'Pinia', 'Vitest', 'Playwright', 'ExcelJS'],
+    highlights: {
+      en: [
+        'Built for the Palestinian Ministry of National Economy & national trainees',
+        '258 automated Vitest tests (99.2% pass) including 37/37 RBAC security checks',
+        'Lighthouse 92–93 Accessibility with 0 Console Errors across 6 live E2E journeys',
+      ],
+      ar: [
+        'مطور لوزارة الاقتصاد الوطني الفلسطيني والطلبة والخريجين المستفيدين',
+        '258 اختبار Vitest آلي (نجاح 99.2%) شاملة 37/37 لاختبارات الصلاحيات RBAC',
+        'درجة وصولية Lighthouse 92–93 وصفر أخطاء Console عبر 6 رحلات E2E حية',
+      ],
+    },
+    accent: 'emerald',
+  },
+  {
+    slug: 'mne-portal',
+    mediaType: 'pptx',
+    title: {
+      en: 'Ministry of National Economy Media Portal (MNE Portal)',
+      ar: 'الموقع الإعلامي لوزارة الاقتصاد الوطني الفلسطيني (MNE Portal)',
+    },
+    subtitle: {
+      en: 'Executive PowerPoint Presentation · Next.js SSR & Automated QA',
+      ar: 'عرض PowerPoint تفصيلي · Next.js SSR واختبارات Jest الآلية',
+    },
+    description: {
+      en: 'Comprehensive PowerPoint deck documenting 42% frontend commit contribution (146/348), live REST API integration, bilingual RTL/LTR foundation, Fuse.js service search, SSR Hydration fixes, and 81 automated Jest unit tests (100% pass).',
+      ar: 'عرض PowerPoint تفصيلي يوثّق المساهمة الأولى في الواجهة الأمامية بنسبة 42% (146/348 كوميت)، ربط الـ APIs الحية، دعم RTL/LTR، بحث Fuse.js المتقدم، إصلاح Hydration #418، وبناء 81 اختبار Jest آلي بنسبة نجاح 100%.',
+    },
+    date: 'Jul – Sep 2026',
+    pptxPath: '/showcase/presentations/mne-portal-deck.pptx',
+    githubUrl: 'https://github.com/ibrahimMeqbe1',
+    tags: ['Next.js SSR', 'React', 'TypeScript', 'Fuse.js', 'Jest', 'RTL/LTR'],
+    highlights: {
+      en: [
+        '42.0% of all frontend commits (146/348) across 387 files & 58 GitHub PRs',
+        '81 automated Jest & React Testing Library tests (100% pass)',
+        'Bilingual Arabic/English portal with Core Web Vitals optimization',
+      ],
+      ar: [
+        'أعلى مساهمة فردية بنسبة 42.0% (146/348 كوميت) عبر 387 ملفاً و 58 طلب سحب PR',
+        '81 اختبار وحدة آلي بـ Jest و React Testing Library بنسبة نجاح 100%',
+        'بوابة رسمية ثنائية اللغة مع تحسين مؤشرات الأداء Core Web Vitals',
+      ],
+    },
+    accent: 'violet',
   },
   {
     slug: 'the-picturemaker',

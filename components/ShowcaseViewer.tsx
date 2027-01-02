@@ -44,6 +44,10 @@ export default function ShowcaseViewer({ item }: ShowcaseViewerProps) {
   const [iframeLoading, setIframeLoading] = useState(true);
   const [slideIndex, setSlideIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const hasDualView = Boolean(item.liveUrl && item.pptxPath);
+  const [activeTab, setActiveTab] = useState<'website' | 'pptx'>(
+    item.mediaType === 'pptx' ? 'pptx' : 'website'
+  );
 
   const shareUrl = getShowcaseShareUrl(item.slug);
   const slides = item.slides ?? [];
@@ -183,10 +187,65 @@ export default function ShowcaseViewer({ item }: ShowcaseViewerProps) {
 
       {/* Main Content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Dual-Mode Switcher (Live Website <-> PowerPoint Presentation) */}
+        {hasDualView && (
+          <div className="flex flex-wrap items-center justify-between gap-4 p-2 rounded-2xl bg-slate-900/90 border border-white/10">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('website')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === 'website'
+                    ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Globe className="w-4 h-4" />
+                <span>
+                  {language === 'ar'
+                    ? 'معاينة الموقع الحي (Vercel / Live)'
+                    : 'Live Website Preview'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('pptx')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                  activeTab === 'pptx'
+                    ? 'bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Presentation className="w-4 h-4" />
+                <span>
+                  {language === 'ar'
+                    ? 'عرض PowerPoint التفصيلي (.pptx)'
+                    : 'PowerPoint Presentation (.pptx)'}
+                </span>
+              </button>
+            </div>
+
+            {item.pptxPath && (
+              <a
+                href={item.pptxPath}
+                download
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500/25 text-xs font-bold transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>
+                  {language === 'ar' ? 'تحميل العرض (PPTX)' : 'Download PPTX'}
+                </span>
+              </a>
+            )}
+          </div>
+        )}
+
         {/* Interactive Viewer Stage */}
         <section className="rounded-3xl border border-white/10 bg-slate-950/90 overflow-hidden shadow-2xl">
           {/* WEBSITE VIEWER */}
-          {item.mediaType === 'website' && item.liveUrl && (
+          {item.liveUrl &&
+            (item.mediaType === 'website' && (!hasDualView || activeTab === 'website')) && (
             <>
               <div className="px-4 sm:px-6 py-3 border-b border-white/10 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
@@ -382,7 +441,8 @@ export default function ShowcaseViewer({ item }: ShowcaseViewerProps) {
           )}
 
           {/* POWERPOINT (.PPTX) OFFICE ONLINE VIEWER */}
-          {item.mediaType === 'pptx' && item.pptxPath && (
+          {item.pptxPath &&
+            (item.mediaType === 'pptx' || (hasDualView && activeTab === 'pptx')) && (
             <>
               <div className="px-4 sm:px-6 py-3 border-b border-white/10 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
@@ -531,6 +591,21 @@ export default function ShowcaseViewer({ item }: ShowcaseViewerProps) {
                         : 'Copy Showcase Link'}
                   </span>
                 </button>
+
+                {item.pptxPath && (
+                  <a
+                    href={item.pptxPath}
+                    download
+                    className="w-full py-2.5 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>
+                      {language === 'ar'
+                        ? 'تحميل عرض PowerPoint (.pptx)'
+                        : 'Download PowerPoint (.pptx)'}
+                    </span>
+                  </a>
+                )}
 
                 {item.githubUrl && (
                   <a
